@@ -7,7 +7,7 @@ which calls the app may make, and runs your own code. You do not need it for an 
 You need Node 24 or newer. The package is not on npm yet, so say where it is:
 
 ```bash
-npm install https://github.com/TradersPost/traderspost-typescript-relay/releases/download/v0.1.0/traderspost-relay-0.1.0.tgz
+npm install https://github.com/TradersPost/traderspost-typescript-relay/releases/download/v0.1.1/traderspost-relay-0.1.1.tgz
 ```
 
 npm 12 refuses such an address unless the `.npmrc` of your app has the line `allow-remote=root`.
