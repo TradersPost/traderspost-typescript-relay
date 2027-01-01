@@ -1,0 +1,55 @@
+{
+    "name": "@traderspost/relay",
+    "version": "0.1.0",
+    "description": "For the server of a trading app on TradersPost: it holds the sign-ins and the live connections, and runs your own code",
+    "keywords": [
+        "traderspost",
+        "trading",
+        "api",
+        "server",
+        "websocket"
+    ],
+    "license": "Apache-2.0",
+    "type": "module",
+    "sideEffects": false,
+    "homepage": "https://github.com/TradersPost/traderspost-typescript-relay#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/TradersPost/traderspost-typescript-relay.git"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=24"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+        "prepack": "npm run build",
+        "lint": "biome check --error-on-warnings .",
+        "format": "biome check --write .",
+        "typecheck": "tsc --noEmit",
+        "test": "node --test \"test/*.test.ts\"",
+        "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    },
+    "dependencies": {
+        "@traderspost/sdk": "^0.7.0",
+        "ws": "^8.23.0"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.12",
+        "@types/node": "^24.0.0",
+        "@types/ws": "^8.18.0",
+        "typescript": "7.1.2"
+    }
+}
