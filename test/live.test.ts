@@ -416,6 +416,21 @@ test('it sleeps when no client is connected', async t => {
     }
 })
 
+test('it also sleeps when a timer is early', async t => {
+    const world = await World.of(t)
+    const linger = 100
+    const app = await world.app({ times: { linger } })
+    const phone = await app.phone(await app.signIn(), 'trading')
+    const trading = await world.fake.socket('trading', 1)
+    // As on Linux, where it can be half a millisecond.
+    const real = setTimeout
+    t.mock.method(globalThis, 'setTimeout', (work: () => void, lasts: number) =>
+        real(work, lasts >= linger && lasts < linger + 2 ? lasts - 30 : lasts),
+    )
+    phone.close()
+    await trading.ended()
+})
+
 test('a client that comes back soon finds the same connection', async t => {
     const world = await World.of(t)
     const app = await world.app({ times: { linger: 300 } })

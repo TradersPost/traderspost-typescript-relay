@@ -117,14 +117,27 @@ export class Member {
         this.own.need()
     }
 
-    /** What nobody needs any more ends a little later. */
     deviceLeft(): void {
         this.#devices--
         this.#lastLeft = performance.now()
-        setTimeout(() => {
-            this.#settle()
-            this.own.look()
-        }, this.people.times.linger + 1).unref()
+        this.#endSoon(this.#lastLeft)
+    }
+
+    /** What nobody needs any more ends a little later. */
+    #endSoon(left: number): void {
+        const { linger } = this.people.times
+        setTimeout(
+            () => {
+                // A timer can be early, as it counts from before the work that set it.
+                if (performance.now() - left < linger) {
+                    this.#endSoon(left)
+                } else {
+                    this.#settle()
+                    this.own.look()
+                }
+            },
+            left + linger + 1 - performance.now(),
+        ).unref()
     }
 
     /** Whether your own code should run for the person. */

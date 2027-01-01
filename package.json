@@ -1,6 +1,6 @@
 {
     "name": "@traderspost/relay",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "For the server of a trading app on TradersPost: it holds the sign-ins and the live connections, and runs your own code",
     "keywords": [
         "traderspost",
